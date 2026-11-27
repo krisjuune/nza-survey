@@ -56,7 +56,7 @@ policy_levels:
 # axis/legend labels with room; `short` (the tag) for tight panels and text.
 policy_labels:
   SAF_ETS:        {long: "Clean fuel transition (SAF mandate + carbon storage)", short: "SAF mandate + carbon storage"}
-  GBF:            {long: "Supplier-mandated carbon storage (GBF)", short: "GBF"}
+  GBF:            {long: "Supplier-mandated carbon storage (Geologically balanced fuels)", short: "GBF"}
   CORSIA:         {long: "Mandatory airline offsetting (CORSIA-like)", short: "CORSIA-like"}
   VCM_SBTi:       {long: "Voluntary carbon storage (SBTi-aligned)",  short: "SBTi-aligned"}
   VCM_status_quo: {long: "Voluntary offsetting (status quo)",        short: "Status quo"}

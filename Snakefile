@@ -159,6 +159,8 @@ POLICY_BREAKEVEN_COMBINED        = "output/policy_breakeven_combined.png"
 SAMPLE_TARGETS = "raw-data/sample_targets.csv"
 SAMPLE_TABLE   = "output/supp-tables/sample_summary.tex"
 NZ_FRAMING_TABLE = "output/supp-tables/nz_framing_tests.tex"
+AIRFARE_XLSX       = "raw-data/airfare.xlsx"
+BASELINE_FARE_TABLE = "output/supp-tables/baseline_fares.tex"
 
 # Main-paper figures (PNG, plus PDF/SVG when save_pdf/save_svg are on); everything under
 # output/supp-figs/ is supplementary and PNG only.
@@ -262,5 +264,6 @@ rule all:
         # supplementary tables
         SAMPLE_TABLE,
         NZ_FRAMING_TABLE,
+        BASELINE_FARE_TABLE,
         # vector PDF/SVG of the main figures (only when save_pdf/save_svg are on)
         *[f for png in MAIN_FIGURES for f in vector_outputs(png).values()],

@@ -238,3 +238,12 @@ rule sample_table:
         table = SAMPLE_TABLE
     script:
         "../scripts/analysis/sample_table.R"
+
+
+rule baseline_fare_table:
+    input:
+        airfare_xlsx = AIRFARE_XLSX
+    output:
+        table = BASELINE_FARE_TABLE
+    script:
+        "../scripts/analysis/baseline_fare_table.R"
