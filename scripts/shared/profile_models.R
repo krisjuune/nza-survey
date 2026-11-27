@@ -9,10 +9,13 @@
 habit_items <- paste0("dailylife_actions_", 1:6)
 habit_na    <- paste0(habit_items, "_na")
 
-# Electric car use (dailylife_actions_7) as a category instead: 30% answered
-# "not applicable", mostly respondents without a car. Reference (first level):
-# no car / not applicable.
-ev_levels <- c("No car / not applicable", "Rarely or never", "At least sometimes")
+# Electric car use (dailylife_actions_7; 1 = never ... 5 = always, 99 = not
+# applicable) as a category instead. Reference (first level): never. 31%
+# answered "not applicable", mostly respondents without a car; they keep their
+# own level, so the rarely / at least sometimes effects compare car users with
+# car users (electric car use), not car ownership, and no respondent is lost.
+# The no-car level is a control and is not reported.
+ev_levels <- c("Never", "Rarely", "At least sometimes", "No car / not applicable")
 
 read_household_habits <- function(raw_file) {
   d <- readr::read_csv(raw_file, show_col_types = FALSE,
@@ -26,9 +29,10 @@ read_household_habits <- function(raw_file) {
   }
   d |>
     dplyr::mutate(ev_use = factor(dplyr::case_when(
-      dailylife_actions_7 == 99 ~ ev_levels[1],
+      dailylife_actions_7 == 99 ~ ev_levels[4],
       dailylife_actions_7 >= 3  ~ ev_levels[3],
-      dailylife_actions_7 >= 1  ~ ev_levels[2]
+      dailylife_actions_7 == 2  ~ ev_levels[2],
+      dailylife_actions_7 == 1  ~ ev_levels[1]
     ), levels = ev_levels)) |>
     dplyr::select(-dailylife_actions_7)
 }

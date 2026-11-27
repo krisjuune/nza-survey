@@ -24,8 +24,8 @@ if (exists("snakemake")) {
 # respondents and variables of the main profile model), pooled and within
 # each country - a collinearity check for the supplementary material.
 # Ordered categories enter as their rank (flyer type, concern, income,
-# education); gender as a dummy; electric car use as a dummy for driving one
-# at least sometimes (vs rarely/never or no car); household habits with
+# education); gender as a dummy; electric car use as its rank among car users
+# (never < rarely < at least sometimes; no car left missing); household habits with
 # "not applicable" left missing (pairwise-complete), not mean-imputed as in
 # the model.
 
@@ -44,7 +44,8 @@ vars <- df |>
     publicinput_co2na,
     across(starts_with("actor_role_")),
     across(all_of(habit_items)),
-    ev_sometimes   = as.numeric(ev_use == "At least sometimes")
+    ev_use         = if_else(ev_use == "No car / not applicable", NA_real_,
+                             as.numeric(ev_use))
   )
 
 cor_long <- function(d, label) {

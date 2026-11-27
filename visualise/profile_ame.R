@@ -44,8 +44,8 @@ ame_rows <- tibble::tribble(
   "Household habits (per SD)",                    "dailylife_actions_4|dailylife_actions_4", "Switch off standby",
   "Household habits (per SD)",                    "dailylife_actions_5|dailylife_actions_5", "Air-dry laundry",
   "Household habits (per SD)",                    "dailylife_actions_6|dailylife_actions_6", "Public transport, walk or cycle",
-  "Electric car use (vs no car)",                "ev_use|At least sometimes",              "At least sometimes",
-  "Electric car use (vs no car)",                 "ev_use|Rarely or never",                 "Rarely or never"
+  "Electric car use among car users (vs never)",  "ev_use|Rarely",                          "Rarely",
+  "Electric car use among car users (vs never)",  "ev_use|At least sometimes",              "At least sometimes"
 )
 
 read_profile_ame <- function(path) {

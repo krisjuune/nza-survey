@@ -40,7 +40,7 @@ var_labels <- c(
   dailylife_actions_4      = "Switch off standby",
   dailylife_actions_5      = "Air-dry laundry",
   dailylife_actions_6      = "Public transport, walk, cycle",
-  ev_sometimes             = "Electric car: at least sometimes"
+  ev_use                   = "Electric car use (car users)"
 )
 
 cors <- read_csv(cor_file, show_col_types = FALSE) |>

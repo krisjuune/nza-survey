@@ -60,7 +60,7 @@ pseudo_r2 <- function(m) 1 - as.numeric(logLik(m) / logLik(m_null))
 
 habits <- list(
   "Household habits (6 items + not-applicable dummies)" = c(habit_items, habit_na),
-  "Electric car use (3 categories)"                     = "ev_use",
+  "Electric car use (4 categories)"                     = "ev_use",
   "Household habits and electric car use"               = c(habit_items, habit_na, "ev_use")
 )
 blocks <- list(
@@ -86,8 +86,8 @@ txt <- c(
   paste0("Multinomial logit of profile membership; n = ", nrow(df), " respondents."),
   "Main model: all predictors of lpa_profile_predictors.png, including household",
   "habits (99 = not applicable set to the item mean, with a not-applicable dummy",
-  "per item as a control) and electric car use (rarely/never, at least",
-  "sometimes, no car / not applicable).",
+  "per item as a control) and electric car use (never [reference], rarely,",
+  "at least sometimes, no car / not applicable).",
   "Preferred pathway: pref_path_* (1-5); perceived achievability: measure_achiev_*",
   "(1-5). Neither is in a figure.",
   "",
