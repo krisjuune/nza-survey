@@ -161,6 +161,7 @@ SAMPLE_TARGETS = "raw-data/sample_targets.csv"
 SAMPLE_TABLE   = "output/supp-tables/sample_summary.tex"
 NZ_FRAMING_TABLE = "output/supp-tables/nz_framing_tests.tex"
 BASELINE_FARE_TABLE = "output/supp-tables/baseline_fares.tex"
+NZ_CLASSIFICATION_TABLE = "output/supp-tables/nz_classification.tex"
 
 # Main-paper figures (PNG, plus PDF/SVG when save_pdf/save_svg are on); everything under
 # output/supp-figs/ is supplementary and PNG only.
@@ -265,5 +266,6 @@ rule all:
         SAMPLE_TABLE,
         NZ_FRAMING_TABLE,
         BASELINE_FARE_TABLE,
+        NZ_CLASSIFICATION_TABLE,
         # vector PDF/SVG of the main figures (only when save_pdf/save_svg are on)
         *[f for png in MAIN_FIGURES for f in vector_outputs(png).values()],

@@ -248,3 +248,9 @@ rule baseline_fare_table:
     script:
         "../scripts/analysis/baseline_fare_table.R"
 
+
+rule nz_classification_table:
+    output:
+        table = NZ_CLASSIFICATION_TABLE
+    script:
+        "../scripts/analysis/nz_classification_table.R"
