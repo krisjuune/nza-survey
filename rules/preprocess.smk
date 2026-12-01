@@ -26,6 +26,11 @@ rule respondent_groups:
 rule preprocess_airfare_scenarios:
     input:  airfare   = AIRFARE_RAW
     output:
-        costs    = AIRFARE_COSTS,
-        baseline = AIRFARE_BASELINE
+        costs    = AIRFARE_COSTS
     script: "../scripts/preprocessing/airfare_cost_scenarios.R"
+
+
+rule preprocess_airfare_baseline:
+    input:  airfare_xlsx = AIRFARE_XLSX
+    output: baseline = AIRFARE_BASELINE
+    script: "../scripts/preprocessing/airfare_baseline.R"

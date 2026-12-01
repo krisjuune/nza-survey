@@ -80,7 +80,7 @@ ACTIVITY_COST_CHOICE = "data/activity_cost_choice_emm.csv"
 WTP_COUNTRY = "data/wtp_country.csv"
 WTP_SUMMARY = "output/text-files/wtp_summary.txt"
 
-# WTP converted to nominal 2020 USD (using cost-paper baseline airfares);
+# WTP converted to USD at July 2026 prices (using cost-paper baseline airfares);
 # shown alongside the relative (%) estimates in WTP_PLOT, not as its own figure.
 WTP_COUNTRY_USD = "data/wtp_country_usd.csv"
 WTP_USD_SUMMARY = "output/text-files/wtp_usd_summary.txt"
@@ -150,6 +150,7 @@ PROFILES_COMBINED_PLOT       = "output/profiles_combined_plot.png"
 AIRFARE_RAW                      = config["cost_files"][config["cost_source"]]
 AIRFARE_COSTS                    = "data/airfare_costs.csv"
 AIRFARE_BASELINE                 = "data/airfare_baseline.csv"
+AIRFARE_XLSX                     = "raw-data/airfare.xlsx"
 POLICY_BREAKEVEN_COUNTRY_GRID    = "data/policy_breakeven_country_grid.csv"
 POLICY_BREAKEVEN_COUNTRY_SUMMARY = "data/policy_breakeven_country_summary.csv"
 POLICY_BREAKEVEN_COUNTRY_TXT     = "output/text-files/policy_breakeven_country.txt"
@@ -159,7 +160,6 @@ POLICY_BREAKEVEN_COMBINED        = "output/policy_breakeven_combined.png"
 SAMPLE_TARGETS = "raw-data/sample_targets.csv"
 SAMPLE_TABLE   = "output/supp-tables/sample_summary.tex"
 NZ_FRAMING_TABLE = "output/supp-tables/nz_framing_tests.tex"
-AIRFARE_XLSX       = "raw-data/airfare.xlsx"
 BASELINE_FARE_TABLE = "output/supp-tables/baseline_fares.tex"
 
 # Main-paper figures (PNG, plus PDF/SVG when save_pdf/save_svg are on); everything under

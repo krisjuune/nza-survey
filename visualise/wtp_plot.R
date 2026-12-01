@@ -18,7 +18,7 @@ if (exists("snakemake")) {
 }
 
 # Two premiums (fuel, durability), each shown in relative terms (panels A/B:
-# percentage points of ticket price) and in nominal terms (panels C/D: 2020
+# percentage points of ticket price) and in nominal terms (panels C/D: July 2026
 # USD, using each country's own baseline airfare - see
 # scripts/analysis/wtp_usd.R). Same row layout and colour-coding
 # (attribute_group_colors) in all four panels, so they read as one set.
@@ -113,7 +113,7 @@ plot_relative <- function(code_name, title = TRUE) {
     labs(title = if (title) premiums[[code_name]] else NULL, x = NULL, y = NULL)
 }
 
-# ── Panels C/D: nominal WTP (2020 USD) ──────────────────────────────────────
+# ── Panels C/D: nominal WTP (July 2026 USD) ──────────────────────────────────────
 
 usd_df <- read_csv(wtp_usd_file, show_col_types = FALSE) |>
   filter(code %in% names(premiums)) |>
@@ -173,7 +173,7 @@ p_c2 <- plot_usd("geological_vs_offsets", title = FALSE) + no_rows
 p_d  <- plot_usd("permanent_vs_temporary", title = FALSE) + no_rows
 
 rel_label <- axis_title_row("Willingness to pay (percentage points of ticket price)")
-usd_label <- axis_title_row("Willingness to pay (2020 USD)")
+usd_label <- axis_title_row("Willingness to pay (USD, 2026 prices)")
 
 combined <- ((p_a | p_a2 | p_b) / rel_label / (p_c | p_c2 | p_d) / usd_label) +
   plot_layout(heights = c(1, 0.08, 1, 0.08), guides = "collect")

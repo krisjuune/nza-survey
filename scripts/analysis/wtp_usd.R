@@ -16,10 +16,10 @@ if (exists("snakemake")) {
   txt_file      <- here("output", "text-files", "wtp_usd_summary.txt")
 }
 
-# Converts the %-of-ticket-price WTP premiums into nominal 2020 USD, using
-# each country's own baseline average airfare from the cost paper's raw
-# sheet (a real domestic/regional route, not a single global reference fare -
-# see scripts/preprocessing/airfare_cost_scenarios.R). The "Pooled" (all
+# Converts the %-of-ticket-price WTP premiums into USD at July 2026 prices
+# (when the survey was fielded), using each country's own baseline average
+# airfare from the cost paper (a real domestic/regional route, not a single
+# global reference fare - see scripts/preprocessing/airfare_baseline.R). The "Pooled" (all
 # countries) row has no single real baseline fare, so it uses the median of
 # the per-country baseline fares - the same pooling convention used for the
 # "All countries" breakeven estimate (policy_breakeven_country.R).
@@ -28,11 +28,7 @@ premiums <- c("saf_vs_fossil", "geological_vs_offsets", "permanent_vs_temporary"
 
 baseline <- read_csv(baseline_file, show_col_types = FALSE)
 
-if (nrow(baseline) == 0) {
-  stop("No baseline airfare data (empty ", baseline_file, "). ",
-       "Nominal-USD WTP requires cost_source: cost_paper in config.yaml.")
-}
-
+baseline <- baseline |> select(country, baseline_fare_usd = fare_usd_2026)
 pooled_fare <- median(baseline$baseline_fare_usd)
 
 fares <- bind_rows(
@@ -64,16 +60,16 @@ lines <- wtp_usd |>
   tidyr::pivot_wider(names_from = code, values_from = txt)
 
 txt <- c(
-  "=== Willingness to pay, nominal 2020 USD ===",
+  "=== Willingness to pay, USD (July 2026 prices) ===",
   "wtp_usd = wtp_pct / 100 * baseline_fare_usd, using each country's own",
   "baseline average airfare from the cost paper (a real domestic/regional",
   "route per country, not one global reference fare). 'Pooled' uses the",
   sprintf("median baseline fare across countries ($%.2f).", pooled_fare),
   "",
-  "--- Baseline fares (2020 USD) ---",
+  "--- Baseline fares (July 2026 USD) ---",
   capture.output(print(as.data.frame(fares), digits = 4, row.names = FALSE)),
   "",
-  "--- WTP premiums (nominal USD) ---",
+  "--- WTP premiums (July 2026 USD) ---",
   capture.output(print(as.data.frame(lines), row.names = FALSE))
 )
 writeLines(txt, txt_file)

@@ -242,8 +242,9 @@ rule sample_table:
 
 rule baseline_fare_table:
     input:
-        airfare_xlsx = AIRFARE_XLSX
+        baseline = AIRFARE_BASELINE
     output:
         table = BASELINE_FARE_TABLE
     script:
         "../scripts/analysis/baseline_fare_table.R"
+
